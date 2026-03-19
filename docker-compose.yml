@@ -1,0 +1,56 @@
+version: '3.8'
+
+services:
+  telegram_chatgpt_bot:
+    build: .
+    container_name: telegram_chatgpt_bot
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env
+    volumes:
+      # Монтируем директории для данных и логов
+      - ./data:/app/data
+      - ./logs:/app/logs
+    environment:
+      - TZ=Europe/Moscow
+    networks:
+      - bot_network
+
+  # Опционально: Redis для кэширования и хранения сессий
+  redis:
+    image: redis:7-alpine
+    container_name: telegram_bot_redis
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    networks:
+      - bot_network
+    command: redis-server --appendonly yes
+
+  # Опционально: PostgreSQL для хранения истории
+  postgres:
+    image: postgres:15-alpine
+    container_name: telegram_bot_postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: telegram_bot
+      POSTGRES_USER: bot_user
+      POSTGRES_PASSWORD: bot_password
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - bot_network
+
+volumes:
+  redis_data:
+  postgres_data:
+
+networks:
+  bot_network:
+    driver: bridge

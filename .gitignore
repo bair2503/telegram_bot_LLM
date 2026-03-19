@@ -1,0 +1,54 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.so
+.Python
+venv/
+myenv/
+.env
+.python-version
+.pytest_cache/
+.coverage
+htmlcov/
+*.egg-info/
+dist/
+build/
+
+# Данные и логи
+/data/
+/logs/
+*.log
+*.db
+*.sqlite3
+
+# Docker
+*.pid
+*.sock
+docker-compose.override.yml
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Временные файлы
+*.tmp
+*.temp
+*.bak
+*.cache
+
+echo ".env.local.backup" >> .gitignore
+echo "*.backup" >> .gitignore
+echo "*.bak" >> .gitignore
+# Backup files
+*.backup
+*.bak
+*.old
+*.back
+.env.*.backup
+.env.*.bak

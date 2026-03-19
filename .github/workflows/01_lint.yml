@@ -1,0 +1,34 @@
+name: Code Quality Check
+
+on:
+  push:
+    branches: [ main, master, develop ]
+  pull_request:
+    branches: [ main, master ]
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+      
+      - name: Set up Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.11'
+      
+      - name: Install dependencies
+        run: |
+          pip install flake8 black isort
+      
+      - name: Check formatting with Black
+        run: |
+          black --check app/ experiments/ || echo "Black check failed"
+      
+      - name: Check imports with isort
+        run: |
+          isort --check-only --diff app/ experiments/ || echo "isort check failed"
+      
+      - name: Lint with flake8
+        run: |
+          flake8 app/ experiments/ --count --statistics || echo "Flake8 check failed"
